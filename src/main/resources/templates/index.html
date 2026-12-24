@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Splitter</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    input, button { padding: 8px; font-size: 1rem; }
+    li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>Expense Splitter</h1>
+
+  <h2>Your groups</h2>
+  <ul>
+    <li th:each="g : ${groups}">
+      <a th:href="@{/groups/{id}(id=${g.id})}" th:text="${g.name}">Group</a>
+    </li>
+  </ul>
+  <p th:if="${#lists.isEmpty(groups)}">No groups yet.</p>
+
+  <h2>New group</h2>
+  <form th:action="@{/groups}" method="post">
+    <input name="name" placeholder="e.g. Goa Trip" required>
+    <button type="submit">Create</button>
+  </form>
+</body>
+</html>
